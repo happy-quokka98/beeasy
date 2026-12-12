@@ -15,7 +15,7 @@ export default function Partners() {
 
       <section className="section">
         <div className="container">
-          <div className="grid grid--3">
+          <div className="grid grid--3" data-reveal>
             {PARTNERS.map((p) => (
               <article key={p.name} className="card partner">
                 <div className="partner__mono" aria-hidden="true">{p.mono}</div>

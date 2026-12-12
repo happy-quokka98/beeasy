@@ -48,7 +48,7 @@ export default function Georgify() {
       <section className="section">
         <div className="container">
           <SectionHead title="What you will learn" lead="Everything you need to read, write and speak Georgian with confidence." />
-          <div className="grid grid--4">
+          <div className="grid grid--4" data-reveal>
             {FEATURES.map((f) => (
               <div key={f.title} className="card">
                 <div className="card__icon">{f.icon}</div>
@@ -65,7 +65,7 @@ export default function Georgify() {
       <section className="section section--mint" id="plans">
         <div className="container">
           <SectionHead center title="Choose your plan" lead="Start free today. Paid plans are coming soon, so join the waitlist to be first in line." />
-          <div className="grid grid--3" style={{ alignItems: "stretch" }}>
+          <div className="grid grid--3" data-reveal style={{ alignItems: "stretch" }}>
             {PLANS.map((p) => <PlanCard key={p.id} plan={p} />)}
           </div>
         </div>

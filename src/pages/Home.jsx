@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { LINKS, PARTNERS } from "../data.js";
-import { AlphabetPhone, ExternalLink, Icon, SectionHead, StoreButtons, VocabPhone, WordOfTheDay, useMailtoForm, usePageMeta } from "../components/ui.jsx";
+import { AlphabetBanner, AlphabetPhone, ExternalLink, Icon, SectionHead, StoreButtons, VocabPhone, WordOfTheDay, useMailtoForm, usePageMeta } from "../components/ui.jsx";
 
 const FOUNDERS = [
   { img: "/img/nino.jpg", name: "Nino Kakabadze", role: "Co-founder", text: "Promotes languages and culture, including Japanese language and culture exhibitions." },
@@ -28,10 +28,10 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero--home">
         <div className="container hero__grid">
           <div>
-            <h1>Georgian, made <em>easy.</em></h1>
+            <h1><span className="hero__line">Georgian,</span> <span className="hero__line">made <em>easy.</em></span></h1>
             <p className="lead">
               Learn the Georgian alphabet, everyday phrases and grammar, from A1 to C2, with Georgify:
               the language app from BEEASY, a center of education and culture in Batumi.
@@ -48,10 +48,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: "1rem" }}>
+      <AlphabetBanner />
+
+      <section className="section">
         <div className="container">
           <SectionHead title="Two ways to learn with BEEASY" lead="Start Georgian in your pocket, or prove your Japanese with an international exam here in Batumi." />
-          <div className="doors">
+          <div className="doors" data-reveal>
             <article className="door door--learn">
               <h3>Learn Georgian with Georgify</h3>
               <p>A structured course from the first letter to fluent conversation, with culture and history along the way. Out now on iOS, Android and the web.</p>
@@ -78,7 +80,7 @@ export default function Home() {
           <div>
             <h2>Everything from ა to fluent</h2>
             <p className="lead" style={{ marginTop: "1rem" }}>Georgian has its own alphabet and more than 3,000 years of history. Georgify breaks it into small steps you can take every day.</p>
-            <ul className="checklist">
+            <ul className="checklist" data-reveal>
               <li>All 33 letters of the Georgian alphabet, one at a time</li>
               <li>Structured A1 to C2 lessons: grammar, vocabulary, listening and speaking</li>
               <li>Vocabulary for travel, study and work</li>
@@ -103,7 +105,7 @@ export default function Home() {
               </p>
               <div className="btn-row mt-2"><Link className="btn btn--outline" to="/about">About BEEASY {Icon.arrow}</Link></div>
             </div>
-            <div className="founders">
+            <div className="founders" data-reveal>
               {FOUNDERS.map((f) => (
                 <article key={f.name} className="founder">
                   <img src={f.img} alt={f.name} loading="lazy" />
@@ -122,7 +124,7 @@ export default function Home() {
       <section className="section section--mint" id="certifications">
         <div className="container">
           <SectionHead title="International certifications" lead="BEEASY is recognised to run international exams in Batumi." />
-          <div className="grid cert-grid">
+          <div className="grid cert-grid" data-reveal>
             <a className="card cert" href={LINKS.pjcCertificate} target="_blank" rel="noopener noreferrer">
               <img src="/img/pjc-cert.jpg" alt="PJC Bridge examination venue certificate for BEEASY LLC" loading="lazy" />
               <div className="stack">
@@ -139,7 +141,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <SectionHead center title="Trusted by our partners" />
-          <div className="logo-row">
+          <div className="logo-row" data-reveal>
             {PARTNERS.map((p) => <ExternalLink key={p.name} href={p.main}>{p.name}</ExternalLink>)}
           </div>
           <p className="center mt-2"><Link className="text-link" to="/partners">Meet our partners {Icon.arrow}</Link></p>

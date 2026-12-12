@@ -53,7 +53,7 @@ export default function About() {
       <section className="section">
         <div className="container">
           <SectionHead center title="Meet the founders" />
-          <div className="grid grid--2" style={{ maxWidth: 880, marginInline: "auto" }}>
+          <div className="grid grid--2" data-reveal style={{ maxWidth: 880, marginInline: "auto" }}>
             {FOUNDERS.map((f) => (
               <article key={f.name} className="card card--media person">
                 <div className="card__img"><img src={f.img} alt={f.name} loading="lazy" /></div>

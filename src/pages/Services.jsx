@@ -30,7 +30,7 @@ export default function Services() {
 
       <section className="section">
         <div className="container">
-          <div className="grid grid--2">
+          <div className="grid grid--2" data-reveal>
             {SERVICES.map((s) => {
               const body = (
                 <>
@@ -53,7 +53,7 @@ export default function Services() {
       <section className="section section--forest">
         <div className="container">
           <SectionHead center title="How it works" />
-          <div className="grid grid--4">
+          <div className="grid grid--4" data-reveal>
             {STEPS.map((s) => (
               <div key={s.title} className="card">
                 <div className="card__icon">{s.icon}</div>

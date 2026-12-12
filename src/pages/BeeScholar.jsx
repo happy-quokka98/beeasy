@@ -33,7 +33,7 @@ export default function BeeScholar() {
       <section className="section section--mint" id="conferences">
         <div className="container">
           <SectionHead title="Upcoming events" lead="Our first conferences and seminars are being planned. Subscribe on the home page or contact us to hear first." />
-          <div className="grid grid--3">
+          <div className="grid grid--3" data-reveal>
             {EVENTS.map((e) => (
               <div key={e} className="soon">
                 <h3>{e}</h3>

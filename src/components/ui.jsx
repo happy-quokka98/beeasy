@@ -64,6 +64,40 @@ export function StoreButtons({ light = false }) {
   );
 }
 
+/** Full-width banner: the 33 Georgian letters drift past, with a row of facts underneath. */
+export function AlphabetBanner() {
+  const row = ALPHABET.map(([l, s]) => (
+    <span className="banner__item" key={l}><b lang="ka">{l}</b><i>{s}</i></span>
+  ));
+  return (
+    <section className="banner" aria-label="The Georgian alphabet">
+      <div className="banner__track" aria-hidden="true">
+        <div className="banner__run">{row}</div>
+        <div className="banner__run">{row}</div>
+      </div>
+      <ul className="container banner__facts">
+        <li><strong>33</strong> letters in the Georgian alphabet</li>
+        <li><strong>A1–C2</strong> structured levels</li>
+        <li><strong>iOS, Android, web</strong> learn anywhere</li>
+        <li><strong>Batumi</strong> our home since 2024</li>
+      </ul>
+    </section>
+  );
+}
+
+/** Adds .is-in to [data-reveal] elements once they scroll into view. */
+export function useReveal(key) {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-reveal]:not(.is-in)");
+    if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [key]);
+}
+
 /** Hero phone: step through the 33 Georgian letters. */
 export function AlphabetPhone() {
   const [i, setI] = useState(0);

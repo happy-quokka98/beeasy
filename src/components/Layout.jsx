@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { CONTACT, LINKS, SOCIALS } from "../data.js";
-import { ExternalLink, Icon } from "./ui.jsx";
+import { ExternalLink, Icon, useReveal } from "./ui.jsx";
 
 const NAV = [
   {
@@ -183,6 +183,7 @@ function Footer() {
 /** Scroll to top on page change, or to the #section in the URL. */
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  useReveal(pathname);
   useEffect(() => {
     if (hash) {
       // wait a frame so the new page has rendered

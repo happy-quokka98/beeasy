@@ -241,6 +241,10 @@ Generously rounded everywhere. Cards, doors, photo frames, CTA band and the map 
 
 **Alphabet phone (signature).** A near-black 300px phone (46px corners, `--shadow-lg`) on a gold-100 halo disc, showing a live Mkhedruli letter card, a gold progress bar and a full-width primary "Next letter" button.
 
+**Alphabet banner (signature).** A full-bleed honey-gold (Gold) band under the home hero. All 33 Mkhedruli letters scroll past slowly in forest Noto Sans Georgian, each with its Latin sound, fading out at the edges and pausing on hover. A row of four facts sits underneath. It is gold, not forest, so the One Band Rule still holds.
+
+**Motion.** There is one authored moment: the home hero entrance. The headline lines rise, the gold highlighter under "easy." draws in from the left, and then the copy, buttons and phone follow within about 0.4s. Elsewhere, only groups of cards marked `data-reveal` rise 18px and fade in once, staggered 70ms apart; whole sections never fade. Hover details: arrows nudge 3px and doors lift 4px. With reduced motion everything appears at once and the banner stands still.
+
 **Inputs.** 52px fields, 14px corners, 1.5px Line border; hover darkens the border, focus turns it forest-600 with a 4px forest ring at 14% opacity. Labels are 0.9rem/600 forest above the field.
 
 **Navigation.** Sticky white header (76px) that gains a Line border and soft shadow on scroll. Links are 10px-rounded with a mint-50 hover wash; the current page gets mint-100. Dropdowns are white 16px panels with `--shadow-lg`. Below 1080px a 46px burger opens a full-height menu with Line-divided rows.

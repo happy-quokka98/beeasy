@@ -402,7 +402,7 @@ a.card { text-decoration: none; color: inherit; display: block; }
 .socials a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); color: var(--white); transition: background-color .15s; }
 .socials a:hover { background: var(--gold); color: var(--forest); }
 .socials svg { width: 18px; height: 18px; }
-.footer__bottom { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(233, 243, 238, .14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .88rem; }
+.footer__bottom { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(12, 58, 45, .2); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .88rem; }
 @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
 
@@ -450,3 +450,76 @@ a.card.cert { display: grid; }
 .founder .role { font-size: .88rem; font-weight: 600; color: var(--gold-ink); margin-top: .2rem; }
 .founder p:last-child { margin-top: .4rem; color: var(--muted); font-size: .95rem; }
 @media (max-width: 480px) { .founder { grid-template-columns: 88px 1fr; } .founder img { width: 88px; height: 104px; } }
+
+/* =========================================================
+   Motion and banner additions
+   ========================================================= */
+
+/* Home hero: honeycomb texture, fading out toward the text */
+.hero--home::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--forest-600); opacity: .09;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 56px 100px, radial-gradient(60% 75% at 82% 45%, black, transparent 75%);
+  -webkit-mask-composite: source-in;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") 0 0 / 56px 100px, radial-gradient(60% 75% at 82% 45%, black, transparent 75%);
+  mask-composite: intersect;
+}
+.hero--home > .container { position: relative; z-index: 1; }
+
+/* Home hero entrance: headline lines rise, the gold highlighter draws in, then the rest follows */
+.hero--home .hero__line { display: inline-block; animation: rise .8s var(--ease-out) both; }
+.hero--home .hero__line + .hero__line { animation-delay: .09s; }
+.hero--home h1 em::after { transform-origin: left center; animation: highlight .7s .55s var(--ease-out) both; }
+.hero--home .hero__grid > div:first-child > :not(h1) { animation: rise .7s var(--ease-out) both; }
+.hero--home .hero__grid > div:first-child > :nth-child(2) { animation-delay: .18s; }
+.hero--home .hero__grid > div:first-child > :nth-child(3) { animation-delay: .26s; }
+.hero--home .hero__grid > div:first-child > :nth-child(4) { animation-delay: .32s; }
+.hero--home .hero__grid > div:first-child > :nth-child(5) { animation-delay: .38s; }
+.hero--home .phone { animation-delay: .2s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes highlight { from { transform: scaleX(0); } }
+
+/* Alphabet banner */
+.banner { position: relative; overflow: hidden; background: var(--gold); color: var(--forest); padding-top: 2.4rem; }
+.banner__track {
+  display: flex; width: max-content; animation: marquee 70s linear infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.banner:hover .banner__track { animation-play-state: paused; }
+.banner__run { display: flex; gap: 2.75rem; padding-right: 2.75rem; }
+.banner__item { display: inline-flex; align-items: baseline; gap: .45rem; }
+.banner__item b { font-family: var(--font-ka); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 600; line-height: 1.15; color: var(--forest); }
+.banner__item i { font-style: normal; font-size: .95rem; font-weight: 650; color: var(--forest-700); }
+.banner__facts {
+  list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 2.2rem; padding: 2rem 0 2.4rem; border-top: 1px solid rgba(12, 58, 45, .2);
+}
+.banner__facts li { font-size: .95rem; line-height: 1.45; color: var(--forest-700); }
+.banner__facts strong { display: block; margin-bottom: .2rem; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--forest); }
+@media (max-width: 760px) { .banner__facts { grid-template-columns: 1fr 1fr; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Scroll reveal: groups of cards rise in one after another, once */
+[data-reveal] > * { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .7s var(--ease-out), box-shadow .25s var(--ease-out); }
+[data-reveal].is-in > * { opacity: 1; transform: none; }
+[data-reveal].is-in > :nth-child(2) { transition-delay: .07s; }
+[data-reveal].is-in > :nth-child(3) { transition-delay: .14s; }
+[data-reveal].is-in > :nth-child(4) { transition-delay: .21s; }
+[data-reveal].is-in > :nth-child(5) { transition-delay: .28s; }
+[data-reveal].is-in > :nth-child(n+6) { transition-delay: .32s; }
+/* after the reveal, hover lifts should respond immediately */
+[data-reveal].is-in > .card:hover, [data-reveal].is-in > a:hover { transition-delay: 0s; }
+
+/* Hover details */
+.btn svg { transition: transform .2s var(--ease-out); }
+@media (hover: hover) {
+  .btn:hover svg:last-child:not(:first-child) { transform: translateX(3px); }
+  .door { transition: opacity .6s var(--ease-out), transform .5s var(--ease-out), box-shadow .3s var(--ease-out); }
+  .doors.is-in > .door:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); transition-delay: 0s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner__track { animation: none; }
+  [data-reveal] > * { opacity: 1; transform: none; }
+}
