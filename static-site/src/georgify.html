@@ -1,0 +1,110 @@
+<!-- title: Georgify | Learn Georgian A1–C2 | BEEASY | description: Georgify (გაქართულება) is a fun, structured app for learning Georgian from A1 to C2. Available on Google Play, the App Store and the web. -->
+<section class="hero page-hero">
+  <div class="container hero__grid hero__grid--split">
+    <div>
+      <p class="crumbs"><a href="index.html">Home</a> / Georgify</p>
+      <span class="eyebrow">Out now · <span class="ka">გაქართულება</span></span>
+      <h1>Learn Georgian with <em>Georgify</em></h1>
+      <p class="lead">Structured Georgian from A1 to C2: alphabet, grammar, vocabulary, listening and speaking, plus the culture behind the words.</p>
+      <div class="btn-row">{{play}}{{appstore}}</div>
+      <p style="margin-top:1.2rem"><a href="https://sagvis4xk78cp27xjsb9.share.dreamflow.app/" target="_blank" rel="noopener" class="gold"><strong>Open the web app ↗</strong></a></p>
+    </div>
+    <div class="hero__visual"><img class="hero__logo" src="assets/img/georgify-app.jpg" alt="Georgify app" style="aspect-ratio:auto"></div>
+  </div>
+</section>
+
+<!-- Word of the day -->
+<section class="section" id="word">
+  <div class="container">
+    <div class="band reveal" style="grid-template-columns:1fr">
+      <div class="center">
+        <span class="eyebrow">Word of the day</span>
+        <p id="wotd-ka" class="ka" style="font-size:clamp(3rem,9vw,5.5rem);font-weight:600;color:var(--gold-400);line-height:1.1;margin:.5rem 0">გამარჯობა</p>
+        <p id="wotd-tr" style="font-size:1.2rem;letter-spacing:.08em;margin:0">gamarjoba</p>
+        <p id="wotd-en" style="font-family:var(--font-display);font-size:1.6rem;color:var(--cream);margin:.5rem 0 1.5rem">“hello”</p>
+        <button class="btn btn--ghost" id="wotd-next" type="button">Show another word</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream2">
+  <div class="container split">
+    <div class="reveal">
+      <span class="eyebrow">What you will learn</span>
+      <h2>Everything from <span class="gold">ა</span> to fluency</h2>
+      <ul class="checklist">
+        <li>The Georgian alphabet: all 33 letters of Mkhedruli</li>
+        <li>Structured A1–C2 learning with grammar, vocabulary, listening and speaking</li>
+        <li>Topic vocabulary for tourists, students and professionals</li>
+        <li>Texts on Georgian culture and history</li>
+        <li>Dialects and the older Georgian scripts</li>
+      </ul>
+    </div>
+    <div class="media media--frame reveal" data-delay="1"><img src="assets/img/svc-language.jpg" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section" id="plans">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Choose your plan</span>
+      <h2>Plans for every learner</h2>
+      <p class="lead">Paid plans are coming soon. Join the waitlist to be first in line.</p>
+    </div>
+    <div class="grid grid--3" style="align-items:stretch">
+      <div class="card price reveal">
+        <span class="tag">Basic</span>
+        <div class="price__amount">Free</div>
+        <p>Start learning today.</p>
+        <ul><li>Core lessons</li><li>Basic lessons</li><li>Ad-supported</li><li>Limited hints</li></ul>
+        <a class="btn btn--outline-dark" href="contact.html?plan=basic">Join waitlist</a>
+      </div>
+      <div class="card price featured reveal" data-delay="1">
+        <span class="tag tag--gold badge-pop">Popular</span>
+        <span class="tag">Standard</span>
+        <div class="price__amount">$19.99<small> /month</small></div>
+        <p>For steady progress.</p>
+        <ul><li>Standard course</li><li>Cultural content</li><li>Ad-free</li><li>More hints</li></ul>
+        <a class="btn" href="contact.html?plan=standard">Join waitlist</a>
+      </div>
+      <div class="card price reveal" data-delay="2">
+        <span class="tag">Premium</span>
+        <div class="price__amount">$49.99<small> /month</small></div>
+        <p>The full immersion.</p>
+        <ul><li>AI feedback &amp; chatbot</li><li>Full course with advanced lessons</li><li>Cultural immersion</li><li>Personalized feedback</li></ul>
+        <a class="btn btn--outline-dark" href="contact.html?plan=premium">Join waitlist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const words = [
+    ["გამარჯობა", "gamarjoba", "hello"],
+    ["მადლობა", "madloba", "thank you"],
+    ["ნახვამდის", "nakhvamdis", "goodbye"],
+    ["ფუტკარი", "p'ut'k'ari", "bee"],
+    ["მეგობარი", "megobari", "friend"],
+    ["სიყვარული", "siq'varuli", "love"],
+    ["ზღვა", "zghva", "sea"],
+    ["წყალი", "ts'q'ali", "water"],
+    ["პური", "p'uri", "bread"],
+    ["ღვინო", "ghvino", "wine"],
+    ["სახლი", "sakhli", "house"],
+    ["გემრიელი", "gemrieli", "delicious"],
+    ["დიახ", "diakh", "yes"],
+    ["არა", "ara", "no"]
+  ];
+  let i = Math.floor(Date.now() / 864e5) % words.length;
+  const show = () => {
+    const [ka, tr, en] = words[i];
+    document.getElementById("wotd-ka").textContent = ka;
+    document.getElementById("wotd-tr").textContent = tr;
+    document.getElementById("wotd-en").textContent = `“${en}”`;
+  };
+  show();
+  document.getElementById("wotd-next").addEventListener("click", () => { i = (i + 1) % words.length; show(); });
+})();
+</script>
